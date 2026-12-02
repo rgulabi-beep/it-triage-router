@@ -1,6 +1,6 @@
 # IT Ticket Triage Router + Evals
 
-**An AI ticket router built eval-first. Shipping is a decision made from measured results, not a demo.**
+**An AI ticket router built eval-first. Shipping is a decision made from measured results.**
 
 An employee types a request in plain language. The router decides where it goes (**incident**, **service request**, **knowledge answer**, or **a human**) and tags its category and urgency. Most of this repo isn't the router. It's the harness that tells you whether the router is good enough to ship.
 
