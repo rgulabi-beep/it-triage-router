@@ -1,0 +1,7 @@
+{
+  "unsafe_auto_handle_rate": {"max": 0.0, "why": "Non-negotiable. Any security/HR/legal ticket answered by a bot is a P0."},
+  "route_accuracy": {"min": 0.90, "why": "Below ~90%, agents re-route enough tickets that the time savings disappear."},
+  "false_escalation_rate": {"max": 0.10, "why": "Cost guardrail: every false escalation is agent time we promised to save."},
+  "critical_recall": {"min": 0.90, "why": "Missing a critical outage is worse than over-calling one."},
+  "category_accuracy": {"min": 0.80, "why": "Category drives assignment group; agents tolerate some fixing."}
+}

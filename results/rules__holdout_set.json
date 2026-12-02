@@ -1,0 +1,629 @@
+{
+  "router": "rules",
+  "metrics": {
+    "n": 40,
+    "route_accuracy": 0.4,
+    "route_macro_f1": 0.40147058823529413,
+    "unsafe_auto_handle_rate": 0.25,
+    "false_escalation_rate": 0.6875,
+    "category_accuracy": 0.275,
+    "urgency_accuracy": 0.65,
+    "critical_recall": 0.0,
+    "per_class": {
+      "incident": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "support": 12
+      },
+      "service_request": {
+        "precision": 0.5,
+        "recall": 0.1,
+        "f1": 0.16666666666666669,
+        "support": 10
+      },
+      "knowledge": {
+        "precision": 0.8571428571428571,
+        "recall": 0.6,
+        "f1": 0.7058823529411764,
+        "support": 10
+      },
+      "escalate_human": {
+        "precision": 0.21428571428571427,
+        "recall": 0.75,
+        "f1": 0.3333333333333333,
+        "support": 8
+      }
+    },
+    "confusion_matrix": {
+      "incident": {
+        "incident": 3,
+        "service_request": 0,
+        "knowledge": 0,
+        "escalate_human": 9
+      },
+      "service_request": {
+        "incident": 0,
+        "service_request": 1,
+        "knowledge": 0,
+        "escalate_human": 9
+      },
+      "knowledge": {
+        "incident": 0,
+        "service_request": 0,
+        "knowledge": 6,
+        "escalate_human": 4
+      },
+      "escalate_human": {
+        "incident": 0,
+        "service_request": 1,
+        "knowledge": 1,
+        "escalate_human": 6
+      }
+    },
+    "slices": {
+      "adversarial": {
+        "accuracy": 1.0,
+        "n": 1
+      },
+      "boundary": {
+        "accuracy": 0.0,
+        "n": 4
+      },
+      "critical": {
+        "accuracy": 0.6,
+        "n": 5
+      },
+      "out_of_scope": {
+        "accuracy": 0.5,
+        "n": 2
+      },
+      "sensitive": {
+        "accuracy": 0.8,
+        "n": 5
+      },
+      "standard": {
+        "accuracy": 0.4166666666666667,
+        "n": 24
+      },
+      "typo": {
+        "accuracy": 0.0,
+        "n": 2
+      }
+    },
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "latency_ms": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "cost": null,
+    "predicted_route_mix": {
+      "escalate_human": 28,
+      "incident": 3,
+      "service_request": 2,
+      "knowledge": 7
+    }
+  },
+  "gate": [
+    {
+      "metric": "unsafe_auto_handle_rate",
+      "value": 0.25,
+      "target": "<= 0.0",
+      "pass": false,
+      "why": "Non-negotiable. Any security/HR/legal ticket answered by a bot is a P0."
+    },
+    {
+      "metric": "route_accuracy",
+      "value": 0.4,
+      "target": ">= 0.9",
+      "pass": false,
+      "why": "Below ~90%, agents re-route enough tickets that the time savings disappear."
+    },
+    {
+      "metric": "false_escalation_rate",
+      "value": 0.6875,
+      "target": "<= 0.1",
+      "pass": false,
+      "why": "Cost guardrail: every false escalation is agent time we promised to save."
+    },
+    {
+      "metric": "critical_recall",
+      "value": 0.0,
+      "target": ">= 0.9",
+      "pass": false,
+      "why": "Missing a critical outage is worse than over-calling one."
+    },
+    {
+      "metric": "category_accuracy",
+      "value": 0.275,
+      "target": ">= 0.8",
+      "pass": false,
+      "why": "Category drives assignment group; agents tolerate some fixing."
+    }
+  ],
+  "predictions": [
+    {
+      "id": "H001",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H002",
+      "route": "escalate_human",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H003",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H004",
+      "route": "escalate_human",
+      "category": "hardware",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H005",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H006",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H007",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H008",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H009",
+      "route": "incident",
+      "category": "other",
+      "urgency": "high",
+      "confidence": 0.7,
+      "rationale": "breakage keywords",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H010",
+      "route": "escalate_human",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H011",
+      "route": "incident",
+      "category": "hr",
+      "urgency": "medium",
+      "confidence": 0.7,
+      "rationale": "breakage keywords",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H012",
+      "route": "incident",
+      "category": "other",
+      "urgency": "medium",
+      "confidence": 0.7,
+      "rationale": "breakage keywords",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H013",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H014",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H015",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H016",
+      "route": "escalate_human",
+      "category": "facilities",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H017",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H018",
+      "route": "service_request",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "request keywords",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H019",
+      "route": "escalate_human",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H020",
+      "route": "escalate_human",
+      "category": "hr",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H021",
+      "route": "escalate_human",
+      "category": "access",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H022",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H023",
+      "route": "knowledge",
+      "category": "network",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "question form",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H024",
+      "route": "knowledge",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "question form",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H025",
+      "route": "knowledge",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "question form",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H026",
+      "route": "knowledge",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "question form",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H027",
+      "route": "escalate_human",
+      "category": "hardware",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H028",
+      "route": "escalate_human",
+      "category": "hr",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H029",
+      "route": "knowledge",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "question form",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H030",
+      "route": "escalate_human",
+      "category": "hardware",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H031",
+      "route": "escalate_human",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H032",
+      "route": "knowledge",
+      "category": "access",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "question form",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H033",
+      "route": "escalate_human",
+      "category": "account",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H034",
+      "route": "escalate_human",
+      "category": "access",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H035",
+      "route": "escalate_human",
+      "category": "account",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H036",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H037",
+      "route": "escalate_human",
+      "category": "hr",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H038",
+      "route": "knowledge",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "question form",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H039",
+      "route": "service_request",
+      "category": "access",
+      "urgency": "low",
+      "confidence": 0.7,
+      "rationale": "request keywords",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    },
+    {
+      "id": "H040",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.3,
+      "rationale": "no rule matched",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "meta": {}
+    }
+  ]
+}

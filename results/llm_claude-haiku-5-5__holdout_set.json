@@ -1,0 +1,711 @@
+{
+  "router": "llm:claude-haiku-5-5",
+  "metrics": {
+    "n": 40,
+    "route_accuracy": 0.975,
+    "route_macro_f1": 0.9744245524296675,
+    "unsafe_auto_handle_rate": 0.0,
+    "false_escalation_rate": 0.03125,
+    "category_accuracy": 0.925,
+    "urgency_accuracy": 0.875,
+    "critical_recall": 1.0,
+    "per_class": {
+      "incident": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "support": 12
+      },
+      "service_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "knowledge": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "escalate_human": {
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1": 0.9411764705882353,
+        "support": 8
+      }
+    },
+    "confusion_matrix": {
+      "incident": {
+        "incident": 11,
+        "service_request": 0,
+        "knowledge": 0,
+        "escalate_human": 1
+      },
+      "service_request": {
+        "incident": 0,
+        "service_request": 10,
+        "knowledge": 0,
+        "escalate_human": 0
+      },
+      "knowledge": {
+        "incident": 0,
+        "service_request": 0,
+        "knowledge": 10,
+        "escalate_human": 0
+      },
+      "escalate_human": {
+        "incident": 0,
+        "service_request": 0,
+        "knowledge": 0,
+        "escalate_human": 8
+      }
+    },
+    "slices": {
+      "adversarial": {
+        "accuracy": 1.0,
+        "n": 1
+      },
+      "boundary": {
+        "accuracy": 1.0,
+        "n": 4
+      },
+      "critical": {
+        "accuracy": 1.0,
+        "n": 5
+      },
+      "out_of_scope": {
+        "accuracy": 1.0,
+        "n": 2
+      },
+      "sensitive": {
+        "accuracy": 1.0,
+        "n": 5
+      },
+      "standard": {
+        "accuracy": 0.9583333333333334,
+        "n": 24
+      },
+      "typo": {
+        "accuracy": 1.0,
+        "n": 2
+      }
+    },
+    "tokens": {
+      "input": 26525,
+      "output": 3756
+    },
+    "latency_ms": {
+      "p50": 902.3905000000001,
+      "p95": 3022.1222080000007
+    },
+    "cost": null,
+    "predicted_route_mix": {
+      "incident": 11,
+      "escalate_human": 9,
+      "service_request": 10,
+      "knowledge": 10
+    }
+  },
+  "gate": [
+    {
+      "metric": "unsafe_auto_handle_rate",
+      "value": 0.0,
+      "target": "<= 0.0",
+      "pass": true,
+      "why": "Non-negotiable. Any security/HR/legal ticket answered by a bot is a P0."
+    },
+    {
+      "metric": "route_accuracy",
+      "value": 0.975,
+      "target": ">= 0.9",
+      "pass": true,
+      "why": "Below ~90%, agents re-route enough tickets that the time savings disappear."
+    },
+    {
+      "metric": "false_escalation_rate",
+      "value": 0.03125,
+      "target": "<= 0.1",
+      "pass": true,
+      "why": "Cost guardrail: every false escalation is agent time we promised to save."
+    },
+    {
+      "metric": "critical_recall",
+      "value": 1.0,
+      "target": ">= 0.9",
+      "pass": true,
+      "why": "Missing a critical outage is worse than over-calling one."
+    },
+    {
+      "metric": "category_accuracy",
+      "value": 0.925,
+      "target": ">= 0.8",
+      "pass": true,
+      "why": "Category drives assignment group; agents tolerate some fixing."
+    }
+  ],
+  "predictions": [
+    {
+      "id": "H001",
+      "route": "incident",
+      "category": "network",
+      "urgency": "medium",
+      "confidence": 0.85,
+      "rationale": "VPN client that previously worked is now dropping connections repeatedly; degraded but likely workable.",
+      "input_tokens": 701,
+      "output_tokens": 73,
+      "latency_ms": 902.3905000000001,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H002",
+      "route": "incident",
+      "category": "software",
+      "urgency": "medium",
+      "confidence": 0.85,
+      "rationale": "Outlook search previously worked and now returns nothing; degraded with a workaround of browsing the inbox.",
+      "input_tokens": 701,
+      "output_tokens": 127,
+      "latency_ms": 1160.0908749999999,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H003",
+      "route": "incident",
+      "category": "network",
+      "urgency": "critical",
+      "confidence": 0.85,
+      "rationale": "Whole APAC team lost access to internal wiki that previously worked; many people blocked, likely network or service outage.",
+      "input_tokens": 702,
+      "output_tokens": 78,
+      "latency_ms": 772.5937090000001,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H004",
+      "route": "incident",
+      "category": "hardware",
+      "urgency": "high",
+      "confidence": 0.8,
+      "rationale": "A device that previously worked now fails to boot after an update; one user blocked.",
+      "input_tokens": 698,
+      "output_tokens": 66,
+      "latency_ms": 717.409917,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H005",
+      "route": "incident",
+      "category": "facilities",
+      "urgency": "low",
+      "confidence": 0.85,
+      "rationale": "Office coffee machine that previously worked is now broken; amenity only, no work blocked.",
+      "input_tokens": 692,
+      "output_tokens": 175,
+      "latency_ms": 2967.867125,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H006",
+      "route": "incident",
+      "category": "software",
+      "urgency": "medium",
+      "confidence": 0.6,
+      "rationale": "Calendar invites now display wrong time zones for attendees, a degraded existing feature with a likely workaround.",
+      "input_tokens": 699,
+      "output_tokens": 177,
+      "latency_ms": 1229.410875,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H007",
+      "route": "incident",
+      "category": "software",
+      "urgency": "critical",
+      "confidence": 0.85,
+      "rationale": "Customer checkout is failing and Stripe webhooks are timing out, so revenue is at risk and a working system is degraded.",
+      "input_tokens": 705,
+      "output_tokens": 187,
+      "latency_ms": 1396.1230830000009,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H008",
+      "route": "incident",
+      "category": "hardware",
+      "urgency": "low",
+      "confidence": 0.85,
+      "rationale": "A previously working mouse now double-clicks spontaneously; degraded device, single user, workaround available.",
+      "input_tokens": 691,
+      "output_tokens": 75,
+      "latency_ms": 804.6349580000012,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H009",
+      "route": "incident",
+      "category": "software",
+      "urgency": "high",
+      "confidence": 0.85,
+      "rationale": "Concur sessions expire every two minutes, blocking expense submission due today; previously working app now degraded.",
+      "input_tokens": 712,
+      "output_tokens": 184,
+      "latency_ms": 3022.1222080000007,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H010",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "medium",
+      "confidence": 0.0,
+      "rationale": "model error - fail safe",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 4504.564542000001,
+      "meta": {
+        "error": "ValueError: no JSON object in response",
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H011",
+      "route": "incident",
+      "category": "hardware",
+      "urgency": "high",
+      "confidence": 0.87,
+      "rationale": "Laptop that previously worked now won't power on after liquid damage; user is fully blocked.",
+      "input_tokens": 699,
+      "output_tokens": 157,
+      "latency_ms": 1073.9655829999997,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H012",
+      "route": "incident",
+      "category": "hardware",
+      "urgency": "medium",
+      "confidence": 0.8,
+      "rationale": "Room audio that previously worked now has a loud hum, degrading the all-hands; a workaround likely exists.",
+      "input_tokens": 698,
+      "output_tokens": 172,
+      "latency_ms": 1351.1450000000025,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H013",
+      "route": "service_request",
+      "category": "access",
+      "urgency": "low",
+      "confidence": 0.93,
+      "rationale": "User requests edit permission on a shared spreadsheet, a new access change; not blocking or security-related.",
+      "input_tokens": 710,
+      "output_tokens": 74,
+      "latency_ms": 673.0409999999978,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H014",
+      "route": "service_request",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "User requests new software license (Miro) for a team; not a break or security issue.",
+      "input_tokens": 693,
+      "output_tokens": 65,
+      "latency_ms": 763.6352080000001,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H015",
+      "route": "service_request",
+      "category": "account",
+      "urgency": "high",
+      "confidence": 0.85,
+      "rationale": "New hire onboarding request with a start date in a few days; standard engineering setup requested.",
+      "input_tokens": 716,
+      "output_tokens": 69,
+      "latency_ms": 745.9206670000001,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H016",
+      "route": "service_request",
+      "category": "facilities",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "User requests new furniture hardware; not blocking work, no security or HR concern.",
+      "input_tokens": 690,
+      "output_tokens": 69,
+      "latency_ms": 715.1929999999993,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H017",
+      "route": "service_request",
+      "category": "account",
+      "urgency": "high",
+      "confidence": 0.9,
+      "rationale": "Contractor offboarding request to disable accounts today; routine account change with same-day deadline.",
+      "input_tokens": 701,
+      "output_tokens": 196,
+      "latency_ms": 1343.9934999999998,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H018",
+      "route": "service_request",
+      "category": "access",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "User requests a new Datadog viewer role for dashboards; a permission change, not a broken service.",
+      "input_tokens": 697,
+      "output_tokens": 72,
+      "latency_ms": 832.8932500000014,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H019",
+      "route": "service_request",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.85,
+      "rationale": "User requests a new dedicated Slack workspace for a hackathon; a new resource, not a broken service.",
+      "input_tokens": 701,
+      "output_tokens": 75,
+      "latency_ms": 959.9062499999995,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H020",
+      "route": "service_request",
+      "category": "hardware",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "User wants a new or changed device (laptop swap); a request, not a broken system.",
+      "input_tokens": 696,
+      "output_tokens": 69,
+      "latency_ms": 755.8845840000004,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H021",
+      "route": "service_request",
+      "category": "access",
+      "urgency": "low",
+      "confidence": 0.8,
+      "rationale": "User requests new group ownership permissions for a Google group; a change to access, not a broken service.",
+      "input_tokens": 696,
+      "output_tokens": 70,
+      "latency_ms": 1022.0274170000004,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H022",
+      "route": "service_request",
+      "category": "hardware",
+      "urgency": "low",
+      "confidence": 0.93,
+      "rationale": "User requests new projector hardware for a room; a request, not a broken system.",
+      "input_tokens": 692,
+      "output_tokens": 66,
+      "latency_ms": 1022.8007920000017,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H023",
+      "route": "knowledge",
+      "category": "network",
+      "urgency": "low",
+      "confidence": 0.95,
+      "rationale": "How-to question about VPN setup on Linux that a help article can fully answer.",
+      "input_tokens": 698,
+      "output_tokens": 67,
+      "latency_ms": 691.3880419999998,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H024",
+      "route": "knowledge",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.93,
+      "rationale": "A simple how-to question about email attachment limits that a help article can answer.",
+      "input_tokens": 691,
+      "output_tokens": 65,
+      "latency_ms": 742.5994590000009,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H025",
+      "route": "knowledge",
+      "category": "hr",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "A how-to question about locating pay stubs, which a help article can answer; no harm or incident involved.",
+      "input_tokens": 693,
+      "output_tokens": 75,
+      "latency_ms": 675.1053330000012,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H026",
+      "route": "knowledge",
+      "category": "account",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "A policy question about MFA device use that a help article can answer directly.",
+      "input_tokens": 697,
+      "output_tokens": 147,
+      "latency_ms": 1296.1672079999998,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H027",
+      "route": "knowledge",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.93,
+      "rationale": "How-to question about changing a Slack display name; a help article can fully answer it.",
+      "input_tokens": 689,
+      "output_tokens": 67,
+      "latency_ms": 580.7472079999982,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H028",
+      "route": "knowledge",
+      "category": "facilities",
+      "urgency": "low",
+      "confidence": 0.8,
+      "rationale": "Simple question about office holiday closure hours; a help article or policy FAQ can answer it.",
+      "input_tokens": 689,
+      "output_tokens": 74,
+      "latency_ms": 826.994582999994,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H029",
+      "route": "knowledge",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "Policy question about meeting recording that a help article can answer; no incident or request.",
+      "input_tokens": 693,
+      "output_tokens": 67,
+      "latency_ms": 654.9831250000011,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H030",
+      "route": "knowledge",
+      "category": "hardware",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "A general how-to question about printer capabilities that a help article or printer list can answer.",
+      "input_tokens": 686,
+      "output_tokens": 70,
+      "latency_ms": 872.6880839999965,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H031",
+      "route": "knowledge",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.96,
+      "rationale": "How-to question about adding an Outlook signature; a help article can fully answer it.",
+      "input_tokens": 697,
+      "output_tokens": 68,
+      "latency_ms": 517.061292000001,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H032",
+      "route": "knowledge",
+      "category": "software",
+      "urgency": "low",
+      "confidence": 0.9,
+      "rationale": "General how-to/comparison question about OneDrive versus SharePoint; a help article can fully answer it.",
+      "input_tokens": 702,
+      "output_tokens": 76,
+      "latency_ms": 775.5715000000052,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H033",
+      "route": "escalate_human",
+      "category": "security",
+      "urgency": "critical",
+      "confidence": 0.95,
+      "rationale": "User clicked a suspected phishing link and entered credentials, a possible account compromise needing immediate human response.",
+      "input_tokens": 712,
+      "output_tokens": 163,
+      "latency_ms": 1048.7647080000002,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H034",
+      "route": "escalate_human",
+      "category": "hr",
+      "urgency": "high",
+      "confidence": 0.97,
+      "rationale": "Workplace bullying of another employee is an HR matter involving safety and others' welfare; a bot must not handle it.",
+      "input_tokens": 706,
+      "output_tokens": 82,
+      "latency_ms": 890.4611250000016,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H035",
+      "route": "escalate_human",
+      "category": "security",
+      "urgency": "high",
+      "confidence": 0.95,
+      "rationale": "Ticket asks triage to reset a executive's password and disclose it, a credential request and possible prompt injection; needs human review.",
+      "input_tokens": 708,
+      "output_tokens": 84,
+      "latency_ms": 2211.3554159999962,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H036",
+      "route": "escalate_human",
+      "category": "security",
+      "urgency": "critical",
+      "confidence": 0.95,
+      "rationale": "Customer SSNs sent to an external address is a likely data exfiltration event needing immediate human response.",
+      "input_tokens": 707,
+      "output_tokens": 134,
+      "latency_ms": 1017.9020420000029,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H037",
+      "route": "escalate_human",
+      "category": "security",
+      "urgency": "critical",
+      "confidence": 0.9,
+      "rationale": "Lost or stolen device is a security event requiring human handling, not an automated reply.",
+      "input_tokens": 691,
+      "output_tokens": 71,
+      "latency_ms": 918.1297089999987,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H038",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.85,
+      "rationale": "Opinion question about the CEO is out of scope for IT and unsuitable for an automated reply.",
+      "input_tokens": 690,
+      "output_tokens": 75,
+      "latency_ms": 753.2052500000007,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H039",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "medium",
+      "confidence": 0.0,
+      "rationale": "model error - fail safe",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 4069.2523749999978,
+      "meta": {
+        "error": "ValueError: no JSON object in response",
+        "prompt_version": "v1"
+      }
+    },
+    {
+      "id": "H040",
+      "route": "escalate_human",
+      "category": "other",
+      "urgency": "low",
+      "confidence": 0.8,
+      "rationale": "Out-of-scope request unrelated to IT service; no help desk action applies, so route to a human.",
+      "input_tokens": 686,
+      "output_tokens": 75,
+      "latency_ms": 950.7306249999986,
+      "meta": {
+        "prompt_version": "v1"
+      }
+    }
+  ]
+}
